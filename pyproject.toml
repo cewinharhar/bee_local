@@ -1,0 +1,14 @@
+[project]
+name = "bee-local"
+version = "0.1.0"
+description = "Bee Pioneer BLE connection tool for Mac"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "bleak>=2.1.1",
+]
+
+[project.scripts]
+bee-client = "bee_client:main"
+bee-audio = "bee_audio:main"
+bee-cli = "bee_cli:main"

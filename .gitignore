@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+ENV/
+env/
+.Python
+pip-log.txt
+
+# APK and Android build artifacts
+*.apk
+*.apk.idsig
+*.xapk
+*.jar
+*.keystore
+*.jks
+
+# Large directories (can be regenerated)
+decompiled/
+extracted/
+platform-tools/
+bee_patched/
+signed_splits/
+splits_to_sign/
+
+# Archive (contains large files)
+archive/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files with secrets
+.env
+*.env.local
+
+# Logs
+*.log
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Test/coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Build artifacts
+dist/
+build/
+*.egg-info/

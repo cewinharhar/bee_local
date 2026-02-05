@@ -1,0 +1,28 @@
+# Bee Service - Docker Compose
+# For local development and easy deployment
+
+services:
+  bee-service:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist database and recordings
+      - bee-data:/app/data
+      # Mount config (optional)
+      - ./.env:/app/.env:ro
+    environment:
+      - ENVIRONMENT=local
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    # For BLE access on Linux (not needed on macOS)
+    # privileged: true
+    # network_mode: host
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  bee-data:
